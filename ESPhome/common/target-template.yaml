@@ -17,7 +17,8 @@ sensor:
       return radar_math::get_global_x(
         id(target_${target_num}_x).state, 
         id(target_${target_num}_y).state, 
-        id(radar_angle).state
+        id(radar_angle).state,
+        id(flip_x_axis).state
       );
     
   - platform: template

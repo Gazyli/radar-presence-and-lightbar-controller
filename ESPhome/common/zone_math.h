@@ -16,7 +16,7 @@ namespace zone_math {
         float min_x, float max_x, float min_y, float max_y,
         float deadzone, bool was_in_zone) {
 
-        if (min_x <= 0 && max_x <= 0 && min_y <= 0 && max_y <= 0) return false;
+        if (min_x == 0 && max_x == 0 && min_y == 0 && max_y == 0) return false;
 
         if (was_in_zone) {
             min_x -= deadzone;
