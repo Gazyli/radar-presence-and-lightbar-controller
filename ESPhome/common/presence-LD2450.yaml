@@ -61,63 +61,75 @@ sensor:
         internal: true
         filters:
           - timeout:
-              timeout: 500ms
-              value: last
-          - throttle_with_priority:
-              timeout: 200ms
+              timeout: 300ms
               value: .nan
+          - exponential_moving_average:
+              alpha: 0.65
+              send_every: 1
       y:
         id: target_1_y
         internal: true
         filters:
           - timeout:
-              timeout: 500ms
-              value: last
-          - throttle_with_priority:
-              timeout: 200ms
+              timeout: 300ms
               value: .nan
+          - exponential_moving_average:
+              alpha: 0.65
+              send_every: 1
+        on_value:
+          then:
+            - component.update: target_1_global_x
+            - component.update: target_1_global_y
     target_2:
       x:
         id: target_2_x
         internal: true
         filters:
           - timeout:
-              timeout: 500ms
-              value: last
-          - throttle_with_priority:
-              timeout: 200ms
+              timeout: 300ms
               value: .nan
+          - exponential_moving_average:
+              alpha: 0.65
+              send_every: 1
       y:
         id: target_2_y
         internal: true
         filters:
           - timeout:
-              timeout: 500ms
-              value: last
-          - throttle_with_priority:
-              timeout: 200ms
+              timeout: 300ms
               value: .nan
+          - exponential_moving_average:
+              alpha: 0.65
+              send_every: 1
+        on_value:
+          then:
+            - component.update: target_2_global_x
+            - component.update: target_2_global_y
     target_3:
       x:
         id: target_3_x
         internal: true
         filters:
           - timeout:
-              timeout: 500ms
-              value: last
-          - throttle_with_priority:
-              timeout: 200ms
+              timeout: 300ms
               value: .nan
+          - exponential_moving_average:
+              alpha: 0.65
+              send_every: 1
       y:
         id: target_3_y
         internal: true
         filters:
           - timeout:
-              timeout: 500ms
-              value: last
-          - throttle_with_priority:
-              timeout: 200ms
+              timeout: 300ms
               value: .nan
+          - exponential_moving_average:
+              alpha: 0.65
+              send_every: 1
+        on_value:
+          then:
+            - component.update: target_3_global_x
+            - component.update: target_3_global_y
 
 packages:
   # Target global coordinate templates
