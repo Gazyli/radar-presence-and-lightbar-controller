@@ -9,7 +9,15 @@ sensor:
   - platform: bh1750
     name: "Illuminance"
     address: 0x23
-    update_interval: 60s
+    update_interval: 1s
+    filters:
+      - median:
+          window_size: 7
+          send_every: 1
+          send_first_at: 1
+      - or:
+        - delta: 10%
+        - heartbeat: 60s
 
   # AHT20 Temperature & Humidity Sensor
   - platform: aht10
